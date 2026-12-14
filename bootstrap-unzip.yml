@@ -1,0 +1,20 @@
+name: Bootstrap unzip
+on:
+  push:
+    paths: ["audiolibreame-web.zip"]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir y publicar
+        run: |
+          unzip -o audiolibreame-web.zip
+          rm audiolibreame-web.zip .github/workflows/bootstrap-unzip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: AudioLibreaMe web universal con Piper local y buffer progresivo"
+          git push
